@@ -1,0 +1,17 @@
+name: PakePlus Build
+on:
+  push:
+    branches: [ main ]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: PakePlus打包
+        uses: tw93/pakeplus-action@main
+        with:
+          token: ${{ secrets.PAKEPLUS_TOKEN }}
+          entry: index.html
+          name: 纸叙
+          appid: papercut.zhixu
+          platform: windows
